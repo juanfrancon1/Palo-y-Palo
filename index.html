@@ -74,6 +74,7 @@ nav .est{border:1px solid var(--salvia);margin-left:8px}
 
 .doc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center}
 .foto{background:var(--salvia);border-radius:16px;overflow:hidden;padding:36px 20px 0}.foto img{width:100%;height:auto}
+.foto.llena{padding:0}.claro{background:var(--papel)}
 .doc .rol{font-weight:600;color:var(--medio);margin:10px 0 18px}.doc p+p{margin-top:14px}
 .cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,6vw,88px);margin-top:56px}
 .cv ul{list-style:none;margin:12px 0 0;padding:0}.cv ul+h3{margin-top:36px}
@@ -84,7 +85,7 @@ nav .est{border:1px solid var(--salvia);margin-left:8px}
 .nos .in>div{padding-bottom:clamp(56px,7vw,104px)}.nos p{font-size:19px;margin-top:18px;max-width:56ch}
 .nos img{width:auto;max-height:600px;margin:0 auto}
 blockquote{margin:36px 0 0;font:700 clamp(24px,2.7vw,34px)/1.22 Montserrat,Arial,sans-serif;text-wrap:balance}
-.nos .ceo strong{display:block}
+.equipo{display:flex;flex-wrap:wrap;gap:0 48px;margin-top:10px}.equipo strong{display:block}
 .pagos{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:20px;margin-top:40px}
 .pagos div{background:var(--oscuro);color:var(--crema);border-radius:16px;padding:clamp(22px,2.6vw,34px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 20px;align-content:space-between}
 .pagos div+div{background:var(--medio)}.pagos h3{grid-column:1/-1;font:500 17px/1.4 Inter,system-ui,sans-serif;letter-spacing:0}
@@ -183,8 +184,21 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-
   <p>Palo &amp; Palo Academy es un espacio de formación en preparación física y educación deportiva, con foco en el fútbol infanto-juvenil.</p>
   <p>Trabajamos con una idea: desarrollar, reeducar y potenciar. Por eso enseñamos a entender qué necesita cada deportista según su edad y su momento de crecimiento, y a llevarlo a la práctica.</p>
   <blockquote>El conocimiento también se entrena.</blockquote>
-  <p class="ceo"><strong>Hernán Ancasi Alaniz</strong>CEO de Palo &amp; Palo</p></div>
+  <div class="equipo"><p><strong>Hernán Ancasi Alaniz</strong>CEO</p><p><strong>Juan Contreras</strong>COO</p></div></div>
   <img src="promo/hernan-campo.webp" alt="Hernán Ancasi Alaniz dando indicaciones en un entrenamiento">
+</div></section>
+
+<section class="band claro" id="juan-contreras"><div class="in">
+  <div class="doc">
+    <div class="foto llena"><img src="promo/juan-contreras.webp" alt="Juan Contreras durante un entrenamiento"></div>
+    <div><h2>Juan Contreras</h2><p class="rol">COO de Palo &amp; Palo y entrenador de fútbol</p>
+    <p>Trabaja en fútbol formativo y profesional, con experiencia en clubes de Ecuador, República Dominicana y Bolivia. Fue director técnico, asistente, entrenador de arqueros y analista de rendimiento.</p>
+    <p>Con Moca FC fue campeón de la CFU Club Shield 2025.</p></div>
+  </div>
+  <div class="cv">
+    <div><h3>Experiencia en campo</h3><ul id="jcampo"></ul></div>
+    <div><h3>Formación</h3><ul id="jformacion"></ul></div>
+  </div>
 </div></section>
 
 <section class="band" id="pagos"><div class="in">
@@ -229,7 +243,7 @@ const MODULOS = [
   ['Entrenamiento juvenil', ['Características físicas, psicológicas y pedagógicas de la adolescencia', 'Crecimiento y maduración biológica', 'Planificación y progresión de cargas', 'Diferencias individuales en el desarrollo de capacidades'], 'ejemplos del entrenamiento juvenil en fútbol y otras disciplinas.'],
   ['Introducción a las evaluaciones físicas', ['Qué es evaluar y cuáles son sus objetivos', 'Diferencia entre medición, test y evaluación', 'Pruebas de fuerza, velocidad, resistencia y cambio de dirección', 'Registro e interpretación inicial de resultados'], 'evaluaciones sencillas para deportistas infantiles y juveniles.'],
 ];
-// PERFIL DEL DOCENTE: [título, detalle, años]
+// PERFILES (Hernán: campo, formacion, docencia; Juan: jcampo, jformacion): [título, detalle, años]
 const PERFIL = {
   campo: [
     ['Recoleta FC', 'Preparador físico de reserva y coordinador de preparación física', '2026'],
@@ -252,6 +266,19 @@ const PERFIL = {
     ['ATFA', 'Preparación Física 1 y 2, Fisiología y Didáctica', '2025–2026'],
     ['CADE Capacitaciones Deportivas', 'Coordinador y docente', '2025–2026'],
     ['ATFA', 'Preparación Física 1 y 2', '2021–2023'],
+  ],
+  jcampo: [
+    ['Real Tomayapo', 'Asistente técnico en primera división, Bolivia', 'Desde 2026'],
+    ['Moca FC', 'Asistente técnico y entrenador de arqueros en primera división, República Dominicana', '2025–2026'],
+    ['Sociedad Deportiva Aucas', 'Director técnico sub‑17, asistente técnico sub‑19 y sub‑17, asistente del director de formativas y analista de rendimiento en primera división, Ecuador', '2024–2025'],
+    ['Club Sport Norteamérica', 'Entrenador de arqueros y asistente técnico del primer equipo y sub‑17, director técnico sub‑14, Ecuador', '2021–2024'],
+  ],
+  jformacion: [
+    ['Licencias C, B, A y Pro nacional', 'Federación Ecuatoriana de Fútbol', ''],
+    ['Tecnología en Dirección Técnica de Fútbol', 'Instituto Superior Tecnológico de Fútbol', '2023–2024'],
+    ['Ingeniería de la Producción', 'Escuela Politécnica Nacional', 'En curso'],
+    ['Análisis de rendimiento, preparación física y calendario congestionado', 'CONMEBOL Evolución', ''],
+    ['Video análisis deportivo y entrenamiento de arqueros', 'Escuela de Entrenadores Deportivos', ''],
   ],
 };
 const $ = id => document.getElementById(id);
