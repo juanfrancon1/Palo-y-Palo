@@ -151,6 +151,7 @@
       m.dadas = dadas;
       m.pct = m.total ? Math.round(dadas / m.total * 100) + '%' : '0%';
       m.avance = dadas + ' de ' + cuantos(m.total, 'clase', 'clases');
+      m.disponibles = mats;
       m.materiales = cuantos(mats, 'material', 'materiales');
     });
 

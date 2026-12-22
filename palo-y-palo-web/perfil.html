@@ -39,17 +39,17 @@ a{color:#1D3623}a:hover{color:#444}
     <aside class="card" style="flex: 1 1 300px; padding: 28px; display: flex; flex-direction: column; gap: 18px; align-items: center; text-align: center">
       <div data-picture-slot style="width: 140px; height: 140px; border-radius: 50%; background: #DDD3BF; display: flex; align-items: center; justify-content: center; color: #555; font-size: 13px">Foto del estudiante</div>
       <div>
-        <h1 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 30px; line-height: 1.1">[Nombre del estudiante]</h1>
-        <p style="margin: 6px 0 0; font-size: 15px; color: #555">Estudiante · [Curso o nivel]</p>
+        <h1 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 30px; line-height: 1.1">Sebastián V.</h1>
+        <p style="margin: 6px 0 0; font-size: 15px; color: #555">Estudiante · Instituto Palo &amp; Palo</p>
       </div>
       <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
         <span style="font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 8px; background: #809D71">{{ cuantas }}</span>
-        <span style="font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 8px; background: #F2E9D8">Desde [mes y año]</span>
+        <span style="font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 8px; background: #F2E9D8">Desde diciembre de 2026</span>
       </div>
       <div style="width: 100%; border-top: 1px solid #E8DFCC; padding-top: 16px; display: flex; flex-direction: column; gap: 10px; text-align: left; font-size: 15px">
-        <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #555">Clases asistidas en vivo</span><strong>[n]</strong></div>
-        <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #555">Grabaciones vistas</span><strong>[n]</strong></div>
-        <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #555">Tareas entregadas</span><strong>[n]</strong></div>
+        <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #555">Clases dadas</span><strong>{{ dadas }}</strong></div>
+        <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #555">Materiales disponibles</span><strong>{{ materiales }}</strong></div>
+        <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #555">Próximas entregas</span><strong>{{ pendientes }}</strong></div>
       </div>
       <a class="btn" href="registro.html" style="background: #1D3623; color: #fff; width: 100%; justify-content: center">Editar mis datos</a>
     </aside>
@@ -83,10 +83,10 @@ a{color:#1D3623}a:hover{color:#444}
       <section id="datos" class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
         <h2 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 24px">Mis datos</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
-          <div style="display: flex; flex-direction: column; gap: 6px"><label for="nombre" style="font-size: 13px; font-weight: 600; color: #555">Nombre completo</label><input id="nombre" type="text" value="[Nombre del estudiante]" style="min-height: 44px; padding: 0 12px; border: 1px solid #C9BEA6; border-radius: 10px; font: inherit; font-size: 15px; background: #FBF7EF; color: #111"></div>
-          <div style="display: flex; flex-direction: column; gap: 6px"><label for="correo" style="font-size: 13px; font-weight: 600; color: #555">Correo (para recibir los links de clase)</label><input id="correo" type="email" value="[correo@ejemplo.com]" style="min-height: 44px; padding: 0 12px; border: 1px solid #C9BEA6; border-radius: 10px; font: inherit; font-size: 15px; background: #FBF7EF; color: #111"></div>
-          <div style="display: flex; flex-direction: column; gap: 6px"><label for="whatsapp" style="font-size: 13px; font-weight: 600; color: #555">WhatsApp</label><input id="whatsapp" type="tel" value="[+00 000 000 000]" style="min-height: 44px; padding: 0 12px; border: 1px solid #C9BEA6; border-radius: 10px; font: inherit; font-size: 15px; background: #FBF7EF; color: #111"></div>
-          <div style="display: flex; flex-direction: column; gap: 6px"><label for="curso" style="font-size: 13px; font-weight: 600; color: #555">Curso o nivel</label><input id="curso" type="text" value="[Curso o nivel]" style="min-height: 44px; padding: 0 12px; border: 1px solid #C9BEA6; border-radius: 10px; font: inherit; font-size: 15px; background: #FBF7EF; color: #111"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="nombre" style="font-size: 13px; font-weight: 600; color: #555">Nombre completo</label><input id="nombre" type="text" value="Sebastián V." style="min-height: 44px; padding: 0 12px; border: 1px solid #C9BEA6; border-radius: 10px; font: inherit; font-size: 15px; background: #FBF7EF; color: #111"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="correo" style="font-size: 13px; font-weight: 600; color: #555">Correo (para recibir los links de clase)</label><input id="correo" type="email" placeholder="correo@ejemplo.com" style="min-height: 44px; padding: 0 12px; border: 1px solid #C9BEA6; border-radius: 10px; font: inherit; font-size: 15px; background: #FBF7EF; color: #111"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="whatsapp" style="font-size: 13px; font-weight: 600; color: #555">WhatsApp</label><input id="whatsapp" type="tel" placeholder="+54 9 11 0000 0000" style="min-height: 44px; padding: 0 12px; border: 1px solid #C9BEA6; border-radius: 10px; font: inherit; font-size: 15px; background: #FBF7EF; color: #111"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="curso" style="font-size: 13px; font-weight: 600; color: #555">Curso o nivel</label><input id="curso" type="text" value="Preparación física" style="min-height: 44px; padding: 0 12px; border: 1px solid #C9BEA6; border-radius: 10px; font: inherit; font-size: 15px; background: #FBF7EF; color: #111"></div>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
           <label style="display: inline-flex; align-items: center; gap: 10px; font-size: 15px; min-height: 44px"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #375B2B">Avisarme por WhatsApp 10 minutos antes de cada clase</label>
@@ -111,6 +111,10 @@ class Component extends DCLogic {
     const v = PYP.base(this), d = this.state.datos;
     v.cuantas = PYP.cuantos(d ? d.materias.length : 0, 'materia', 'materias');
     v.avance = d ? d.materias.map(m => ({ nombre: m.nombre, href: m.href, pct: m.pct, txt: m.dadas + ' de ' + PYP.cuantos(m.total, 'clase', 'clases') })) : [];
+    const suma = f => d ? d.materias.reduce((n, m) => n + f(m), 0) : 0;
+    v.dadas = suma(m => m.dadas) + ' de ' + suma(m => m.total);
+    v.materiales = suma(m => m.disponibles);
+    v.pendientes = d ? d.entregas.length : 0;
     v.entregas = d ? d.entregas : [];
     v.sinEntregas = !!d && !d.entregas.length;
     return v;
