@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Palo &amp; Palo Academy</title>
-<meta name="claude:search" content="Página pública para promocionar los cursos de Palo &amp; Palo Academy. Presenta el curso online en vivo de preparación física aplicada al fútbol, sus cuatro módulos, cómo es cada clase, el docente y el contacto para inscribirse. Verde oscuro y crema, con un arco de fútbol ilustrado. Landing page, sitio promocional.">
+<meta name="claude:search" content="Página pública para promocionar los cursos de Palo &amp; Palo Academy. Presenta el curso online en vivo de preparación física aplicada al fútbol, sus cuatro módulos, cómo es cada clase, el docente con su trayectoria, quiénes son y el contacto para inscribirse. Verde oscuro y crema, con un arco de fútbol ilustrado. Landing page, sitio promocional.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Cursos online y en vivo de preparación física aplicada al fútbol y otros deportes. Cuatro semanas, clases individuales de 60 minutos.">
 <meta property="og:type" content="website">
@@ -73,9 +73,18 @@ nav .est{border:1px solid var(--salvia);margin-left:8px}
 .rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}.rec p{margin-top:8px;color:#D5DCC9}
 
 .doc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center}
-blockquote{margin:0;background:var(--medio);color:var(--crema);padding:clamp(28px,4vw,52px);border-radius:16px;font:700 clamp(24px,2.7vw,34px)/1.22 Montserrat,Arial,sans-serif;text-wrap:balance}
-.doc .rol{font-weight:600;color:var(--medio);margin:10px 0 18px}
-
+.foto{background:var(--salvia);border-radius:16px;overflow:hidden;padding:36px 20px 0}.foto img{width:100%;height:auto}
+.doc .rol{font-weight:600;color:var(--medio);margin:10px 0 18px}.doc p+p{margin-top:14px}
+.cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,6vw,88px);margin-top:56px}
+.cv ul{list-style:none;margin:12px 0 0;padding:0}.cv ul+h3{margin-top:36px}
+.cv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-top:1px solid #D3C8B2;line-height:1.4}
+.cv li span{grid-column:1;color:var(--suave);font-size:16px}.cv time{color:var(--medio);font-weight:600;font-size:16px;text-align:right}
+.nos{background:var(--medio);color:var(--crema);padding-bottom:0}
+.nos .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:end}
+.nos .in>div{padding-bottom:clamp(56px,7vw,104px)}.nos p{font-size:19px;margin-top:18px;max-width:56ch}
+.nos img{width:auto;max-height:600px;margin:0 auto}
+blockquote{margin:36px 0 0;font:700 clamp(24px,2.7vw,34px)/1.22 Montserrat,Arial,sans-serif;text-wrap:balance}
+.nos .ceo strong{display:block}
 .faq{background:var(--papel)}
 .faq .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px)}
 details{border-bottom:1px solid #DDD3BF}summary{cursor:pointer;font-weight:600;font-size:18px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:20px}
@@ -92,7 +101,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-
 nav a:not(.est){display:none}
 .hero .in{justify-content:flex-start;min-height:0;padding:44px 0 min(88vw,470px)}
 .datos dl{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cab,.doc,.faq .in,.fin .in{grid-template-columns:minmax(0,1fr)}.fin .fila{justify-content:flex-start}
+.cab,.doc,.cv,.nos .in,.faq .in,.fin .in{grid-template-columns:minmax(0,1fr)}.fin .fila{justify-content:flex-start}
+.nos .in>div{padding-bottom:0}.nos img{max-height:460px}.foto{max-width:460px}
 }
 @media(max-width:860px){
 .min{grid-template-columns:minmax(0,1fr)}
@@ -108,7 +118,7 @@ nav a:not(.est){display:none}
 <body>
 <header><div class="in">
   <a href="#inicio" aria-label="Palo &amp; Palo, inicio"><img src="promo/logo-claro.png" alt="Palo &amp; Palo" width="66" height="52"></a>
-  <nav aria-label="Principal"><a href="#curso">Curso</a><a href="#clases">Cómo son las clases</a><a href="#docente">Docente</a><a href="#preguntas">Preguntas</a><a class="est" href="https://juanfrancon1.github.io/Palo-y-Palo/palo-y-palo-web/">Soy estudiante</a></nav>
+  <nav aria-label="Principal"><a href="#curso">Curso</a><a href="#clases">Cómo son las clases</a><a href="#docente">Docente</a><a href="#nosotros">Nosotros</a><a href="#preguntas">Preguntas</a><a class="est" href="https://juanfrancon1.github.io/Palo-y-Palo/palo-y-palo-web/">Soy estudiante</a></nav>
 </div></header>
 
 <main>
@@ -150,10 +160,26 @@ nav a:not(.est){display:none}
   </div>
 </div></section>
 
-<section class="band" id="docente"><div class="in doc">
+<section class="band" id="docente"><div class="in">
+  <div class="doc">
+    <div class="foto"><img src="promo/hernan.webp" alt="Retrato de Hernán Ancasi Alaniz"></div>
+    <div><h2>Lic. Hernán Ancasi Alaniz</h2><p class="rol">Preparador físico y docente del curso</p>
+    <p>Trabajó en clubes de Argentina, Paraguay y República Dominicana, desde categorías formativas hasta plantel principal. Coordinó el área de preparación física del CARDIF, en la Asociación Paraguaya de Fútbol, y enseña en la formación de directores técnicos y preparadores físicos de ATFA.</p>
+    <p>Dicta los cuatro encuentros en vivo y revisa tus cuestionarios.</p></div>
+  </div>
+  <div class="cv">
+    <div><h3>Experiencia en campo</h3><ul id="campo"></ul></div>
+    <div><h3>Formación</h3><ul id="formacion"></ul><h3>Docencia</h3><ul id="docencia"></ul></div>
+  </div>
+</div></section>
+
+<section class="band nos" id="nosotros"><div class="in">
+  <div><h2>Sobre nosotros</h2>
+  <p>Palo &amp; Palo Academy es un espacio de formación en preparación física y educación deportiva, con foco en el fútbol infanto-juvenil.</p>
+  <p>Trabajamos con una idea: desarrollar, reeducar y potenciar. Por eso enseñamos a entender qué necesita cada deportista según su edad y su momento de crecimiento, y a llevarlo a la práctica.</p>
   <blockquote>El conocimiento también se entrena.</blockquote>
-  <div><h2>Lic. Hernan Ancasi Alaniz</h2><p class="rol">Preparador físico y docente del curso</p>
-  <p>Dicta los cuatro encuentros en vivo y revisa tus cuestionarios. Al terminar, podrás explicar los conceptos fundamentales de la preparación física, reconocer las diferencias entre el entrenamiento infantil y el juvenil, y comprender para qué sirve una evaluación deportiva.</p></div>
+  <p class="ceo"><strong>Hernán Ancasi Alaniz</strong>CEO de Palo &amp; Palo</p></div>
+  <img src="promo/hernan-campo.webp" alt="Hernán Ancasi Alaniz dando indicaciones en un entrenamiento">
 </div></section>
 
 <section class="band faq" id="preguntas"><div class="in">
@@ -189,8 +215,35 @@ const MODULOS = [
   ['Entrenamiento juvenil', ['Características físicas, psicológicas y pedagógicas de la adolescencia', 'Crecimiento y maduración biológica', 'Planificación y progresión de cargas', 'Diferencias individuales en el desarrollo de capacidades'], 'ejemplos del entrenamiento juvenil en fútbol y otras disciplinas.'],
   ['Introducción a las evaluaciones físicas', ['Qué es evaluar y cuáles son sus objetivos', 'Diferencia entre medición, test y evaluación', 'Pruebas de fuerza, velocidad, resistencia y cambio de dirección', 'Registro e interpretación inicial de resultados'], 'evaluaciones sencillas para deportistas infantiles y juveniles.'],
 ];
+// PERFIL DEL DOCENTE: [título, detalle, años]
+const PERFIL = {
+  campo: [
+    ['Recoleta FC', 'Preparador físico de reserva y coordinador de preparación física', '2026'],
+    ['Cibao FC', 'Preparador físico del plantel principal y coordinador de divisiones formativas', '2025–2026'],
+    ['Asociación Paraguaya de Fútbol', 'Coordinador del área de preparación física, CARDIF', '2023, 2024–2025'],
+    ['Ciencia y Deporte', 'Evaluador y entrenador de piso', '2023, 2024'],
+    ['Club Libertad', 'Fútbol playa', '2024'],
+    ['Club Sport Norteamérica', 'Preparador físico sub-15', '2023'],
+    ['Altos Hornos Zapla', 'Primer equipo y coordinación de preparación física en inferiores', '2021–2022'],
+    ['Gimnasia y Tiro de Salta', 'Categoría sub-13', '2020'],
+  ],
+  formacion: [
+    ['Licenciatura en Alto Rendimiento', 'Universidad de San Pablo, Tucumán', ''],
+    ['Preparador Físico de Campo, licencia A', 'ATFA', ''],
+    ['Diplomatura en Preparación Física de Alto Rendimiento', 'Ciencia y Deporte, Paraguay', '2023'],
+    ['Director Técnico, licencia A', 'ATFA, San Salvador de Jujuy', '2020–2021'],
+    ['Profesorado de Educación Física', 'IES N.º 6, Monterrico, Jujuy', '2015–2020'],
+  ],
+  docencia: [
+    ['ATFA', 'Preparación Física 1 y 2, Fisiología y Didáctica', '2025–2026'],
+    ['CADE Capacitaciones Deportivas', 'Coordinador y docente', '2025–2026'],
+    ['ATFA', 'Preparación Física 1 y 2', '2021–2023'],
+  ],
+};
 const $ = id => document.getElementById(id);
 $('mods').innerHTML = MODULOS.map(([t, c, a], i) => `<article><div><p class="sem">Semana ${i + 1}</p><h3>${t}</h3></div><ul>${c.map(x => `<li>${x}</li>`).join('')}</ul><p class="apl"><strong>En la práctica:</strong> ${a}</p></article>`).join('');
+
+for (const k in PERFIL) $(k).innerHTML = PERFIL[k].map(([t, d, a]) => `<li><strong>${t}</strong><time>${a}</time><span>${d}</span></li>`).join('');
 
 const wa = CONTACTO.whatsapp && `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(MENSAJE)}`;
 const ma = CONTACTO.email && `mailto:${CONTACTO.email}?subject=${encodeURIComponent('Consulta por el curso')}&body=${encodeURIComponent(MENSAJE)}`;
