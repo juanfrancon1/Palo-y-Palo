@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Palo &amp; Palo Academy</title>
-<meta name="claude:search" content="Página pública para promocionar los cursos de Palo &amp; Palo Academy. Presenta el curso online en vivo de preparación física aplicada al fútbol, sus cuatro módulos, cómo es cada clase, el docente con su trayectoria, quiénes son y el contacto para inscribirse. Verde oscuro y crema, con un arco de fútbol ilustrado. Landing page, sitio promocional.">
+<meta name="claude:search" content="Página pública para promocionar los cursos de Palo &amp; Palo Academy. Presenta el curso online en vivo de preparación física aplicada al fútbol, sus cuatro módulos, cómo es cada clase, el docente con su trayectoria, quiénes son, las formas de pago y el contacto para inscribirse. Verde oscuro y crema, con un arco de fútbol ilustrado. Landing page, sitio promocional.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Cursos online y en vivo de preparación física aplicada al fútbol y otros deportes. Cuatro semanas, clases individuales de 60 minutos.">
 <meta property="og:type" content="website">
@@ -85,6 +85,10 @@ nav .est{border:1px solid var(--salvia);margin-left:8px}
 .nos img{width:auto;max-height:600px;margin:0 auto}
 blockquote{margin:36px 0 0;font:700 clamp(24px,2.7vw,34px)/1.22 Montserrat,Arial,sans-serif;text-wrap:balance}
 .nos .ceo strong{display:block}
+.pagos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;margin-top:40px}
+.pagos div{background:var(--oscuro);color:var(--crema);border-radius:16px;padding:clamp(22px,2.6vw,34px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 20px;align-content:space-between}
+.pagos div+div{background:var(--medio)}.pagos h3{grid-column:1/-1;font:500 17px/1.4 Inter,system-ui,sans-serif;letter-spacing:0}
+.pagos p{font:800 clamp(24px,2.7vw,34px)/1.15 Montserrat,Arial,sans-serif}
 .faq{background:var(--papel)}
 .faq .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px)}
 details{border-bottom:1px solid #DDD3BF}summary{cursor:pointer;font-weight:600;font-size:18px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:20px}
@@ -97,11 +101,11 @@ details p{padding-bottom:20px;color:var(--suave);max-width:64ch}
 footer{background:var(--oscuro);color:#D5DCC9;padding:32px max(5vw,20px)}
 footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}footer img{height:72px;width:auto}footer a{color:var(--crema)}
 
+@media(max-width:1000px){nav a:not(.est){display:none}}
 @media(max-width:860px){
-nav a:not(.est){display:none}
 .hero .in{justify-content:flex-start;min-height:0;padding:44px 0 min(88vw,470px)}
 .datos dl{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cab,.doc,.cv,.nos .in,.faq .in,.fin .in{grid-template-columns:minmax(0,1fr)}.fin .fila{justify-content:flex-start}
+.cab,.doc,.pagos,.cv,.nos .in,.faq .in,.fin .in{grid-template-columns:minmax(0,1fr)}.fin .fila{justify-content:flex-start}
 .nos .in>div{padding-bottom:0}.nos img{max-height:460px}.foto{max-width:460px}
 }
 @media(max-width:860px){
@@ -118,7 +122,7 @@ nav a:not(.est){display:none}
 <body>
 <header><div class="in">
   <a href="#inicio" aria-label="Palo &amp; Palo, inicio"><img src="promo/logo-claro.png" alt="Palo &amp; Palo" width="66" height="52"></a>
-  <nav aria-label="Principal"><a href="#curso">Curso</a><a href="#clases">Cómo son las clases</a><a href="#docente">Docente</a><a href="#nosotros">Nosotros</a><a href="#preguntas">Preguntas</a><a class="est" href="https://juanfrancon1.github.io/Palo-y-Palo/palo-y-palo-web/">Soy estudiante</a></nav>
+  <nav aria-label="Principal"><a href="#curso">Curso</a><a href="#clases">Cómo son las clases</a><a href="#docente">Docente</a><a href="#nosotros">Nosotros</a><a href="#pagos">Pagos</a><a href="#preguntas">Preguntas</a><a class="est" href="https://juanfrancon1.github.io/Palo-y-Palo/palo-y-palo-web/">Soy estudiante</a></nav>
 </div></header>
 
 <main>
@@ -180,6 +184,15 @@ nav a:not(.est){display:none}
   <blockquote>El conocimiento también se entrena.</blockquote>
   <p class="ceo"><strong>Hernán Ancasi Alaniz</strong>CEO de Palo &amp; Palo</p></div>
   <img src="promo/hernan-campo.webp" alt="Hernán Ancasi Alaniz dando indicaciones en un entrenamiento">
+</div></section>
+
+<section class="band" id="pagos"><div class="in">
+  <h2>Formas de pago</h2>
+  <p class="lead">Puedes pagar desde Argentina o desde el exterior. Te pasamos los datos al coordinar tu inscripción.</p>
+  <div class="pagos">
+    <div><h3>Desde Argentina</h3><p>Mercado Pago</p></div>
+    <div><h3>Desde otros países</h3><p>PayPal</p><p>Western Union</p></div>
+  </div>
 </div></section>
 
 <section class="band faq" id="preguntas"><div class="in">
