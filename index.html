@@ -100,6 +100,7 @@ details p{padding-bottom:20px;color:var(--suave);max-width:64ch}
 .fin{background:var(--salvia);color:var(--oscuro)}
 .fin .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:center}
 .fin p{font-size:19px;margin-top:14px;max-width:52ch}.fin .fila{justify-content:flex-end}
+.wa{flex-direction:column;padding-block:12px;flex:1 1 220px;line-height:1.35}.wa small{font-size:16px;font-weight:400}
 footer{background:var(--oscuro);color:#D5DCC9;padding:32px max(5vw,20px)}
 footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}footer img{height:72px;width:auto}footer a{color:var(--crema)}
 
@@ -133,7 +134,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-
   <div class="in">
     <h1>Aprende preparación física para el fútbol, en vivo y online</h1>
     <p>Clases individuales con un preparador físico. En cuatro semanas construyes la base para entender cómo se entrena a chicos y jóvenes.</p>
-    <div class="fila"><a class="btn" data-contacto href="#contacto">Quiero inscribirme</a><a class="btn sec" href="#curso">Ver el programa</a></div>
+    <div class="fila"><a class="btn" href="#contacto">Quiero inscribirme</a><a class="btn sec" href="#curso">Ver el programa</a></div>
   </div>
 </section>
 
@@ -147,7 +148,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-
 <section class="band" id="curso"><div class="in">
   <div class="cab"><div><h2>Fundamentos de la preparación física aplicada al fútbol y otros deportes</h2>
   <p class="lead">Programa introductorio. Cada semana trabajas un módulo, con ejemplos del fútbol y su relación con otras disciplinas.</p></div>
-  <a class="btn osc" data-contacto href="#contacto">Consultar fechas y valor</a></div>
+  <a class="btn osc" href="#contacto">Consultar fechas y valor</a></div>
   <div class="mods" id="mods"></div>
 </div></section>
 
@@ -222,7 +223,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-
 </div></section>
 
 <section class="band fin" id="contacto"><div class="in">
-  <div><h2>Empieza tu formación</h2><p id="ctxt">Muy pronto vas a encontrar aquí nuestro contacto para inscribirte.</p></div>
+  <div><h2>Empieza tu formación</h2><p>Escríbenos por WhatsApp al número que te quede más cómodo. Te contamos los horarios disponibles, el valor y cómo reservar tu lugar.</p></div>
   <div class="fila" id="cbtn"></div>
 </div></section>
 </main>
@@ -231,9 +232,11 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-
 
 <script>
 {
-// CONTACTO: completar para activar los botones de inscripción.
-// whatsapp: solo números, con código de país (ej. 549...). email: dirección completa.
-const CONTACTO = { whatsapp: '', email: '' };
+// CONTACTO: números de WhatsApp, [país, número solo con dígitos y código de país, número como se muestra].
+const CONTACTO = [
+  ['Argentina', '5493884174191', '+54 9 3884 17-4191'],
+  ['Ecuador', '593991427090', '+593 99 142 7090'],
+];
 const MENSAJE = 'Hola, quiero información sobre el curso Fundamentos de la preparación física.';
 
 // MÓDULOS del curso.
@@ -286,13 +289,7 @@ $('mods').innerHTML = MODULOS.map(([t, c, a], i) => `<article><div><p class="sem
 
 for (const k in PERFIL) $(k).innerHTML = PERFIL[k].map(([t, d, a]) => `<li><strong>${t}</strong><time>${a}</time><span>${d}</span></li>`).join('');
 
-const wa = CONTACTO.whatsapp && `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(MENSAJE)}`;
-const ma = CONTACTO.email && `mailto:${CONTACTO.email}?subject=${encodeURIComponent('Consulta por el curso')}&body=${encodeURIComponent(MENSAJE)}`;
-if (wa || ma) {
-  document.querySelectorAll('[data-contacto]').forEach(a => a.href = wa || ma);
-  $('ctxt').textContent = 'Escríbenos y te contamos los horarios disponibles, el valor y cómo reservar tu lugar.';
-  $('cbtn').innerHTML = (wa ? `<a class="btn osc" href="${wa}">Escribir por WhatsApp</a>` : '') + (ma ? `<a class="btn osc" href="${ma}">${CONTACTO.email}</a>` : '');
-}
+$('cbtn').innerHTML = CONTACTO.map(([p, n, v]) => `<a class="btn osc wa" href="https://wa.me/${n}?text=${encodeURIComponent(MENSAJE)}"><span>WhatsApp ${p}</span><small>${v}</small></a>`).join('');
 
 // Ilustración: el arco visto desde el área y la pelota entrando junto al palo.
 const svg = $('arco');
