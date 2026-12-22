@@ -72,7 +72,7 @@ a{color:#1D3623}a:hover{color:#444}
         
         <section style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid #E8DFCC">
           <div style="display: flex; gap: 12px; align-items: baseline"><span style="font-family: Montserrat, sans-serif; font-weight: 800; color: #375B2B; font-size: 15px">04</span><div><h2 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 20px">Materias</h2><p style="margin: 4px 0 0; font-size: 14px; color: #555">Marca las materias en las que te inscribes.</p></div></div>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px"><label style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid #DDD3BF; border-radius: 10px; background: #FBF7EF; font-size: 15px; cursor: pointer"><input type="checkbox" style="width: 20px; height: 20px; accent-color: #375B2B">[Materia 1]</label><label style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid #DDD3BF; border-radius: 10px; background: #FBF7EF; font-size: 15px; cursor: pointer"><input type="checkbox" style="width: 20px; height: 20px; accent-color: #375B2B">[Materia 2]</label><label style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid #DDD3BF; border-radius: 10px; background: #FBF7EF; font-size: 15px; cursor: pointer"><input type="checkbox" style="width: 20px; height: 20px; accent-color: #375B2B">[Materia 3]</label><label style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid #DDD3BF; border-radius: 10px; background: #FBF7EF; font-size: 15px; cursor: pointer"><input type="checkbox" style="width: 20px; height: 20px; accent-color: #375B2B">[Materia 4]</label></div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px"><sc-for list="{{ materias }}" as="m" hint-placeholder-count="4"><label style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid #DDD3BF; border-radius: 10px; background: #FBF7EF; font-size: 15px; cursor: pointer"><input id="{{ m.id }}" type="checkbox" style="width: 20px; height: 20px; accent-color: #375B2B">{{ m.nombre }}</label></sc-for></div>
         </section>
         <div style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid #E8DFCC">
           <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.4"><input type="checkbox" required style="width: 20px; height: 20px; margin: 1px 0 0; accent-color: #375B2B; flex-shrink: 0">Acepto que Palo &amp; Palo use mis datos solo para gestionar mis clases.</label>
@@ -106,10 +106,11 @@ a{color:#1D3623}a:hover{color:#444}
 </template>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1530}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { foto: '', enviado: false }; }
+  constructor(props) { super(props); this.state = { foto: '', enviado: false }; PYP.conectar(this); }
   renderVals() {
-    const foto = this.state.foto;
+    const foto = this.state.foto, d = this.state.datos;
     return {
+      materias: d ? d.materias.map(m => ({ nombre: m.nombre, id: 'materia-' + m.codigo })) : [],
       foto, tieneFoto: !!foto, sinFoto: !foto,
       textoBotonFoto: foto ? 'Cambiar foto' : 'Subir foto de perfil',
       formulario: !this.state.enviado, enviado: this.state.enviado,
@@ -126,6 +127,7 @@ class Component extends DCLogic {
   }
 }
 </script>
+<script src="datos.js"></script>
 <script src="dc.js"></script>
 </body>
 </html>

@@ -43,7 +43,7 @@ a{color:#1D3623}a:hover{color:#444}
         <p style="margin: 6px 0 0; font-size: 15px; color: #555">Estudiante · [Curso o nivel]</p>
       </div>
       <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
-        <span style="font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 8px; background: #809D71">4 materias</span>
+        <span style="font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 8px; background: #809D71">{{ cuantas }}</span>
         <span style="font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 8px; background: #F2E9D8">Desde [mes y año]</span>
       </div>
       <div style="width: 100%; border-top: 1px solid #E8DFCC; padding-top: 16px; display: flex; flex-direction: column; gap: 10px; text-align: left; font-size: 15px">
@@ -55,10 +55,12 @@ a{color:#1D3623}a:hover{color:#444}
     </aside>
 
     <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<sc-if value="{{ cargando }}" hint-placeholder-val="{{ false }}"><p role="status" class="card" style="margin: 0; padding: 24px; font-size: 16px">Cargando el contenido…</p></sc-if>
+      <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><p role="alert" class="card" style="margin: 0; padding: 24px; font-size: 16px">No pudimos cargar el contenido. Revisa tu conexión y recarga la página.</p></sc-if>
       <section class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
-        <h2 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 24px">Mi avance por materia</h2>
+        <h2 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 24px">Avance por materia</h2>
         <sc-for list="{{ avance }}" as="a" hint-placeholder-count="4">
-          <a href="materia.html" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; text-decoration: none; color: #111; padding: 10px 0; border-top: 1px solid #E8DFCC; min-height: 44px">
+          <a href="{{ a.href }}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; text-decoration: none; color: #111; padding: 10px 0; border-top: 1px solid #E8DFCC; min-height: 44px">
             <span style="font-weight: 600; font-size: 16px; flex: 1 1 180px">{{ a.nombre }}</span>
             <span style="flex: 2 1 220px; height: 8px; background: #E8DFCC; border-radius: 99px; overflow: hidden"><span style="display: block; height: 100%; width: {{ a.pct }}; background: #1D3623"></span></span>
             <span style="font-size: 14px; color: #444; width: 110px; text-align: right">{{ a.txt }}</span>
@@ -68,11 +70,12 @@ a{color:#1D3623}a:hover{color:#444}
 
       <section class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
         <h2 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 24px">Próximas entregas</h2>
+        <sc-if value="{{ sinEntregas }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; color: #555">No hay entregas pendientes.</p></sc-if>
         <sc-for list="{{ entregas }}" as="e" hint-placeholder-count="3">
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 0; border-top: 1px solid #E8DFCC">
             <span style="flex: 1 1 240px; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 16px">{{ e.nombre }}</span><span style="font-size: 14px; color: #555">{{ e.materia }}</span></span>
             <span style="font-size: 14px; font-weight: 600">{{ e.fecha }}</span>
-            <a class="btn" href="https://forms.google.com/" style="background: #F2E9D8; color: #111; border: 1px solid #DDD3BF">Entregar por link</a>
+            <sc-if value="{{ e.conLink }}" hint-placeholder-val="{{ true }}"><a class="btn" href="{{ e.url }}" target="_blank" rel="noopener" style="background: #F2E9D8; color: #111; border: 1px solid #DDD3BF">Entregar por link</a></sc-if>
           </div>
         </sc-for>
       </section>
@@ -103,23 +106,18 @@ a{color:#1D3623}a:hover{color:#444}
 </template>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
 class Component extends DCLogic {
+  constructor(props) { super(props); PYP.conectar(this); }
   renderVals() {
-    return {
-      avance: [
-        { nombre: '[Materia 1]', pct: '44%', txt: '7 de 16 clases' },
-        { nombre: '[Materia 2]', pct: '38%', txt: '6 de 16 clases' },
-        { nombre: '[Materia 3]', pct: '38%', txt: '3 de 8 clases' },
-        { nombre: '[Materia 4]', pct: '38%', txt: '3 de 8 clases' }
-      ],
-      entregas: [
-        { nombre: 'Tarea 7', materia: '[Materia 1] · Clase 7', fecha: 'Jue 24 dic' },
-        { nombre: 'Trabajo 1', materia: '[Materia 4] · Clase 3', fecha: 'Sáb 26 dic' },
-        { nombre: 'Cuestionario 2', materia: '[Materia 3] · Clase 3', fecha: 'Lun 28 dic' }
-      ]
-    };
+    const v = PYP.base(this), d = this.state.datos;
+    v.cuantas = PYP.cuantos(d ? d.materias.length : 0, 'materia', 'materias');
+    v.avance = d ? d.materias.map(m => ({ nombre: m.nombre, href: m.href, pct: m.pct, txt: m.dadas + ' de ' + PYP.cuantos(m.total, 'clase', 'clases') })) : [];
+    v.entregas = d ? d.entregas : [];
+    v.sinEntregas = !!d && !d.entregas.length;
+    return v;
   }
 }
 </script>
+<script src="datos.js"></script>
 <script src="dc.js"></script>
 </body>
 </html>
