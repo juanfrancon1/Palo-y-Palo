@@ -3,13 +3,14 @@
 (function () {
   var HOJA = '1Z_tgsG3-QAZlJvc4650Pv5DgHG26Y5FY7lctHCXZgU0';
   var COPIA = 'pyp-contenido-' + HOJA;
-  var DURACION_MIN = 120; // cuánto tiempo se considera "en vivo" una clase
+  var DURACION_MIN = 60; // si la materia no indica cuánto dura la clase
   var DIAS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
   var DIAS_LARGOS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
   var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   var COLOR = { VIDEO: ['#1D3623', '#F2E9D8'], PDF: ['#EAD5BE', '#111'], PPT: ['#D9E2C8', '#111'], DOC: ['#D9E2C8', '#111'], LINK: ['#E3D6B8', '#111'] };
 
-  // Columnas que la web necesita en cada pestaña (sin tildes ni mayúsculas)
+  // Columnas que la web necesita en cada pestaña (sin tildes ni mayúsculas).
+  // Son opcionales: "duracion (min)" en Materias y "contenidos" en Clases.
   var PESTANAS = {
     Materias: ['codigo', 'materia', 'descripcion', 'docente', 'dias y hora', 'total de clases', 'link en vivo'],
     Clases: ['codigo', 'clase', 'fecha', 'hora', 'tema', 'link en vivo'],
@@ -102,7 +103,7 @@
     var materias = h.Materias.filter(function (m) { return m.codigo; }).map(function (m) {
       var o = {
         codigo: m.codigo, sigla: m.codigo, nombre: m.materia || m.codigo, descripcion: m.descripcion, docente: m.docente,
-        dias: m['dias y hora'], total: parseInt(m['total de clases'], 10) || 0, vivo: link(m['link en vivo']),
+        dias: m['dias y hora'] || 'Horario por confirmar', duracion: parseInt(m['duracion (min)'], 10) || DURACION_MIN, total: parseInt(m['total de clases'], 10) || 0, vivo: link(m['link en vivo']),
         href: 'materia.html?m=' + encodeURIComponent(m.codigo), clases: []
       };
       porCodigo[simple(m.codigo)] = o;
@@ -114,8 +115,8 @@
       if (!m || !c.clase) return;
       var d = fecha(c.fecha, c.hora), conHora = /^\d{1,2}[:.]\d{2}/.test(c.hora);
       m.clases.push({
-        n: c.clase, tema: c.tema || 'Tema por confirmar', cuando: d, hora: d && conHora ? hhmm(d) : '',
-        fin: d ? (conHora ? new Date(+d + DURACION_MIN * 60000) : new Date(+dia(d) + 864e5)) : null,
+        n: c.clase, tema: c.tema || 'Tema por confirmar', contenidos: c.contenidos || '', cuando: d, hora: d && conHora ? hhmm(d) : '',
+        fin: d ? (conHora ? new Date(+d + m.duracion * 60000) : new Date(+dia(d) + 864e5)) : null,
         vivo: link(c['link en vivo']) || m.vivo, materia: m, materiales: []
       });
     });
@@ -129,7 +130,7 @@
       var tipo = x.tipo.toUpperCase() || 'LINK', col = COLOR[tipo] || COLOR.LINK, url = link(x.link);
       var mat = { tipo: tipo, nombre: x.nombre || 'Material', donde: donde(url), url: url, conLink: !!url, sinLink: !url, bg: col[0], fg: col[1] };
       k.materiales.push(mat);
-      nuevos.push({ tipo: tipo, nombre: mat.nombre, donde: m.nombre + ' · Clase ' + k.n, href: m.href + '&c=' + encodeURIComponent(k.n) + '#materiales' });
+      if (url) nuevos.push({ tipo: tipo, nombre: mat.nombre, donde: m.nombre + ' · Clase ' + k.n, href: m.href + '&c=' + encodeURIComponent(k.n) + '#materiales' });
     });
 
     var todas = [];
@@ -140,7 +141,8 @@
         c.pasada = !!(c.fin && c.fin <= ahora);
         c.grabada = c.materiales.some(function (x) { return x.tipo === 'VIDEO' && x.conLink; });
         if (c.pasada) dadas++; else if (!prox && c.cuando) prox = c;
-        mats += c.materiales.length;
+        c.listos = c.materiales.filter(function (x) { return x.conLink; }).length;
+        mats += c.listos;
         todas.push(c);
       });
       m.proxima = prox;
@@ -148,7 +150,7 @@
       m.total = Math.max(m.total, m.clases.length);
       m.dadas = dadas;
       m.pct = m.total ? Math.round(dadas / m.total * 100) + '%' : '0%';
-      m.avance = 'Clase ' + dadas + ' de ' + m.total;
+      m.avance = dadas + ' de ' + cuantos(m.total, 'clase', 'clases');
       m.materiales = cuantos(mats, 'material', 'materiales');
     });
 
@@ -177,7 +179,7 @@
       var tel = d.whatsapp.replace(/\D/g, ''), img = foto(d['link de la foto']);
       return {
         nombre: d.nombre, especialidad: d.especialidad, presentacion: d.presentacion, consultas: d['horario de consultas'] || 'Por confirmar',
-        materias: suyas, dias: suyas.map(function (m) { return m.dias; }).filter(Boolean).join(' / ') || 'Por confirmar',
+        materias: suyas, dias: suyas.map(function (m) { return m.dias; }).join(' / ') || 'Horario por confirmar',
         href: suyas.length ? suyas[0].href : 'index.html', whatsapp: tel ? 'https://wa.me/' + tel : '', conWhatsapp: !!tel,
         foto: img, conFoto: !!img, sinFoto: !img
       };

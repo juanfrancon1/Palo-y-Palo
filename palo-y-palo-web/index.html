@@ -117,6 +117,7 @@ a{color:#1D3623}a:hover{color:#444}
       </div>
       <div class="card" style="flex: 1 1 300px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
         <h2 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 24px">Materiales nuevos</h2>
+        <sc-if value="{{ sinNuevos }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; color: #555">Todavía no hay materiales.</p></sc-if>
         <sc-for list="{{ nuevos }}" as="n" hint-placeholder-count="4">
           <a href="{{ n.href }}" style="display: flex; gap: 12px; align-items: center; text-decoration: none; padding: 10px 0; border-top: 1px solid #E8DFCC; min-height: 44px">
             <span style="flex-shrink: 0; font-size: 11px; font-weight: 700; width: 44px; height: 44px; border-radius: 10px; background: #F2E9D8; display: flex; align-items: center; justify-content: center; color: #111">{{ n.tipo }}</span>
@@ -150,7 +151,7 @@ class Component extends DCLogic {
       materia: c.materia.nombre, n: c.n, tema: c.tema, docente: c.materia.docente, vivo: c.vivo, conLink: !!c.vivo,
       href: c.materia.href + '&c=' + encodeURIComponent(c.n) + '#materiales'
     };
-    v.materias = d.materias; v.semana = d.semana; v.semanaVacia = !d.semana.length; v.nuevos = d.nuevos;
+    v.materias = d.materias; v.semana = d.semana; v.semanaVacia = !d.semana.length; v.nuevos = d.nuevos; v.sinNuevos = !d.nuevos.length;
     return v;
   }
 }

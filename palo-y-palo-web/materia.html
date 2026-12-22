@@ -41,15 +41,17 @@ a{color:#1D3623}a:hover{color:#444}
     <sc-if value="{{ cargando }}" hint-placeholder-val="{{ false }}"><p role="status" class="card" style="margin: 0; padding: 24px; font-size: 16px">Cargando el contenido…</p></sc-if>
     <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><p role="alert" class="card" style="margin: 0; padding: 24px; font-size: 16px">No pudimos cargar el contenido. Revisa tu conexión y recarga la página.</p></sc-if>
     <sc-if value="{{ listo }}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{ variasMaterias }}" hint-placeholder-val="{{ true }}">
     <nav aria-label="Elegir materia" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: -16px">
       <sc-for list="{{ materias }}" as="x" hint-placeholder-count="4">
         <a href="{{ x.href }}" aria-current="{{ x.actual }}" class="btn" style="background: {{ x.bg }}; color: {{ x.fg }}; border: 1px solid #DDD3BF">{{ x.nombre }}</a>
       </sc-for>
     </nav>
+    </sc-if>
     <section style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
       <div style="flex: 2 1 520px; display: flex; flex-direction: column; gap: 12px">
         <div style="display: flex; align-items: center; gap: 14px">
-          <span style="width: 56px; height: 56px; border-radius: 14px; background: #1D3623; color: #809D71; display: flex; align-items: center; justify-content: center; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 22px">{{ m.sigla }}</span>
+          <span style="flex-shrink: 0; width: 56px; height: 56px; border-radius: 14px; background: #1D3623; color: #809D71; display: flex; align-items: center; justify-content: center; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 22px">{{ m.sigla }}</span>
           <h1 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 44px; line-height: 1.05; letter-spacing: -0.02em">{{ m.nombre }}</h1>
         </div>
         <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #444; max-width: 620px">{{ m.descripcion }}</p>
@@ -124,6 +126,9 @@ a{color:#1D3623}a:hover{color:#444}
                   <sc-if value="{{ k.conVivo }}" hint-placeholder-val="{{ true }}"><a class="btn" href="{{ k.vivo }}" target="_blank" rel="noopener" style="background: #809D71; color: #111">Entrar a la clase en vivo</a></sc-if>
                 </div>
               </sc-if>
+              <sc-if value="{{ k.conContenidos }}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #444; white-space: pre-line">{{ k.contenidos }}</p>
+              </sc-if>
               <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px">
                 <sc-for list="{{ k.materiales }}" as="m" hint-placeholder-count="4">
                   <sc-if value="{{ m.conLink }}" hint-placeholder-val="{{ true }}">
@@ -176,6 +181,7 @@ class Component extends DCLogic {
     const sel = this.state.sel == null ? (ultima ? ultima.n : '') : this.state.sel;
     v.m = m;
     v.materias = d.materias.map(x => ({ nombre: x.nombre, href: x.href, actual: x === m ? 'page' : 'false', bg: x === m ? '#1D3623' : '#FBF7EF', fg: x === m ? '#fff' : '#111' }));
+    v.variasMaterias = d.materias.length > 1;
     v.totalClases = PYP.cuantos(m.total, 'clase', 'clases');
     v.dadas = PYP.cuantos(m.dadas, 'clase dada', 'clases dadas') + ' de ' + m.total;
 
@@ -207,12 +213,14 @@ class Component extends DCLogic {
     while (celdas.length % 7) celdas.push(hueco);
     v.celdas = celdas;
 
-    v.clases = m.clases.slice().reverse().map(c => ({
+    // Lo más reciente arriba; si el curso no empezó, en el orden del programa
+    v.clases = (m.dadas ? m.clases.slice().reverse() : m.clases).map(c => ({
       n: c.n, tema: c.tema, fecha: c.cuando ? PYP.corta(c.cuando) : 'Fecha por confirmar', cuando: c.cuando ? PYP.cuando(c) : '',
-      estado: c.pasada ? (c.grabada ? 'Grabada' : 'Clase dada') : c.proxima ? 'Próxima en vivo' : 'Programada',
+      estado: c.pasada ? (c.grabada ? 'Grabada' : 'Clase dada') : c.proxima ? 'Próxima en vivo' : c.cuando ? 'Programada' : 'Por programar',
       estadoBg: c.pasada ? '#1D3623' : c.proxima ? '#809D71' : '#E8DFCC', estadoFg: c.pasada ? '#fff' : '#111',
-      cuenta: c.materiales.length ? PYP.cuantos(c.materiales.length, 'material', 'materiales') : 'Aún sin material',
+      cuenta: c.listos ? PYP.cuantos(c.listos, 'material', 'materiales') : 'Aún sin material',
       abierta: c.n === sel, enVivo: !!c.proxima, vivo: c.vivo, conVivo: !!c.vivo, borde: c.n === sel ? '#375B2B' : '#DDD3BF',
+      contenidos: c.contenidos, conContenidos: !!c.contenidos,
       materiales: c.materiales, pick: () => this.setState({ sel: c.n === sel ? '' : c.n })
     }));
     return v;
