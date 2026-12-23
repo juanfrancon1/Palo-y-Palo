@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Palo &amp; Palo Academy</title>
-<meta name="claude:search" content="Página pública para promocionar los cursos de Palo &amp; Palo Academy. Presenta el curso online en vivo de preparación física aplicada al fútbol, sus cuatro módulos, cómo es cada clase, el docente con su trayectoria, quiénes son, las formas de pago y el contacto para inscribirse. Verde oscuro y crema, con un arco de fútbol ilustrado. Landing page, sitio promocional.">
+<meta name="claude:search" content="Página pública para promocionar los cursos de Palo &amp; Palo Academy. Presenta el curso online en vivo de preparación física aplicada al fútbol, sus cuatro módulos, cómo es cada clase, el docente con su trayectoria, quiénes son, su canal de entrevistas Palo &amp; Palo Media, las formas de pago y el contacto para inscribirse. Verde oscuro y crema, con un arco de fútbol ilustrado. Landing page, sitio promocional.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Cursos online y en vivo de preparación física aplicada al fútbol y otros deportes. Cuatro semanas, clases individuales de 60 minutos.">
 <meta property="og:type" content="website">
@@ -36,7 +36,7 @@ a{color:var(--medio)}
 header{position:sticky;top:0;z-index:5;background:var(--oscuro);padding:8px max(5vw,20px)}
 header .in{display:flex;align-items:center;gap:8px;justify-content:space-between}
 header img{height:52px;width:auto}
-nav{display:flex;align-items:center;gap:4px}
+nav,.tabs{display:flex;align-items:center;gap:4px}
 nav a{color:var(--crema);text-decoration:none;font-weight:500;font-size:16px;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px}
 nav a:hover{background:var(--medio)}
 nav .est{border:1px solid var(--salvia);margin-left:8px}
@@ -91,6 +91,9 @@ blockquote{margin:36px 0 0;font:700 clamp(24px,2.7vw,34px)/1.22 Montserrat,Arial
 .pagos div+div{background:var(--medio)}.pagos h3{grid-column:1/-1;font:500 17px/1.4 Inter,system-ui,sans-serif;letter-spacing:0}
 .pagos p{display:flex;align-items:center;gap:16px;font:800 clamp(23px,2.2vw,28px)/1.15 Montserrat,Arial,sans-serif}
 .pagos img{flex:none;width:68px;height:68px;padding:12px;border-radius:14px;background:#fff}.pagos img[src*=western]{background:#000}.pagos img[src*=mercado]{padding:6px}
+.media{background:var(--oscuro);color:var(--crema)}
+.media .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.media p{font-size:19px;margin-top:18px;color:#D5DCC9;max-width:52ch}.media .btn{margin-top:28px}.media svg{width:100%;height:auto;border-radius:16px}
 .faq{background:var(--papel)}
 .faq .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px)}
 details{border-bottom:1px solid #DDD3BF}summary{cursor:pointer;font-weight:600;font-size:18px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:20px}
@@ -104,11 +107,16 @@ details p{padding-bottom:20px;color:var(--suave);max-width:64ch}
 footer{background:var(--oscuro);color:#D5DCC9;padding:32px max(5vw,20px)}
 footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}footer img{height:72px;width:auto}footer a{color:var(--crema)}
 
-@media(max-width:1000px){nav a:not(.est){display:none}}
+@media(max-width:1180px){
+html{scroll-padding-top:128px}
+header .in{flex-wrap:wrap}nav{display:contents}
+.tabs{order:3;flex:0 0 100%;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:0 12px}.tabs a:first-child{margin-left:-12px}
+}
 @media(max-width:860px){
 .hero .in{justify-content:flex-start;min-height:0;padding:44px 0 min(88vw,470px)}
 .datos dl{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cab,.doc,.pagos,.cv,.nos .in,.faq .in,.fin .in{grid-template-columns:minmax(0,1fr)}.fin .fila{justify-content:flex-start}
+.cab,.doc,.media .in,.pagos,.cv,.nos .in,.faq .in,.fin .in{grid-template-columns:minmax(0,1fr)}.fin .fila{justify-content:flex-start}
 .nos .in>div{padding-bottom:0}.nos img{max-height:460px}.foto{max-width:460px}
 }
 @media(max-width:860px){
@@ -125,7 +133,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-
 <body>
 <header><div class="in">
   <a href="#inicio" aria-label="Palo &amp; Palo, inicio"><img src="promo/logo-claro.png" alt="Palo &amp; Palo" width="66" height="52"></a>
-  <nav aria-label="Principal"><a href="#curso">Curso</a><a href="#clases">Cómo son las clases</a><a href="#docente">Docente</a><a href="#nosotros">Nosotros</a><a href="#pagos">Pagos</a><a href="#preguntas">Preguntas</a><a class="est" href="https://juanfrancon1.github.io/Palo-y-Palo/palo-y-palo-web/">Soy estudiante</a></nav>
+  <nav aria-label="Principal"><div class="tabs"><a href="#curso">Curso</a><a href="#clases">Cómo son las clases</a><a href="#docente">Docente</a><a href="#nosotros">Nosotros</a><a href="#media">Palo &amp; Palo Media</a><a href="#pagos">Pagos</a><a href="#preguntas">Preguntas</a></div><a class="est" href="https://juanfrancon1.github.io/Palo-y-Palo/palo-y-palo-web/">Soy estudiante</a></nav>
 </div></header>
 
 <main>
@@ -202,6 +210,25 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-
   </div>
 </div></section>
 
+<section class="band media" id="media"><div class="in">
+  <div><h2>Palo&nbsp;&amp;&nbsp;Palo Media</h2>
+  <p>Nuestro canal de entrevistas con profesionales del fútbol. Conversamos sobre su recorrido, su trabajo y lo que aprendieron dentro y fuera de la cancha.</p>
+  <div id="mbtn"></div></div>
+  <svg viewBox="0 0 640 400" role="img" aria-label="Ilustración de una entrevista: dos personas conversan con micrófonos frente a una cancha">
+    <rect width="640" height="400" fill="#809D71"/>
+    <path d="M0 0H250L130 290H0Z" fill="#93AE84"/><path d="M430 0H640V290H540Z" fill="#6F8D61"/>
+    <rect y="270" width="640" height="130" fill="#375B2B"/><path d="M0 270H640" stroke="#F2E9D8" stroke-width="4"/>
+    <path d="M225 270V130H415V270" fill="none" stroke="#FBF7EF" stroke-width="9"/>
+    <path d="M253 130V270M281 130V270M309 130V270M337 130V270M365 130V270M393 130V270M225 158H415M225 186H415M225 214H415M225 242H415" stroke="#FBF7EF" stroke-opacity=".45" stroke-width="1.5"/>
+    <g><path d="M62 400C62 300 88 246 152 246S246 300 246 400Z" fill="#1D3623"/><path d="M130 205H172V252C172 268 130 268 130 252Z" fill="#B9855F"/><ellipse cx="153" cy="176" rx="39" ry="46" fill="#C99670"/><path d="M112 182C104 126 140 112 166 120C190 124 196 142 192 158C172 160 150 152 140 150C136 164 126 170 124 190Z" fill="#16201A"/></g>
+    <g transform="translate(640) scale(-1 1)"><path d="M62 400C62 300 88 246 152 246S246 300 246 400Z" fill="#F2E9D8"/><path d="M130 205H172V252C172 268 130 268 130 252Z" fill="#8A5A3C"/><ellipse cx="153" cy="176" rx="39" ry="46" fill="#9C6A48"/><path d="M114 168C112 122 146 116 166 122C186 126 194 142 192 154C168 150 146 150 134 156C130 166 124 174 122 184Z" fill="#2A1C14"/></g>
+    <path d="M-2 352H642V404H-2Z" fill="#16201A"/>
+    <g fill="#16201A"><path d="M252 352L228 262L236 260L262 352Z"/><path d="M388 352L412 262L404 260L378 352Z"/></g>
+    <g fill="#16201A" stroke="#809D71" stroke-width="3"><rect x="214" y="226" width="26" height="44" rx="13" transform="rotate(-15 227 248)"/><rect x="400" y="226" width="26" height="44" rx="13" transform="rotate(15 413 248)"/></g>
+    <g id="play" visibility="hidden"><circle cx="320" cy="200" r="42" fill="#FBF7EF"/><path d="M307 178L342 200L307 222Z" fill="#1D3623"/></g>
+  </svg>
+</div></section>
+
 <section class="band" id="pagos"><div class="in">
   <h2>Formas de pago</h2>
   <p class="lead">Puedes pagar desde Argentina o desde el exterior. Te pasamos los datos al coordinar tu inscripción.</p>
@@ -238,6 +265,9 @@ const CONTACTO = [
   ['Ecuador', '593991427090', '+593 99 142 7090'],
 ];
 const MENSAJE = 'Hola, quiero información sobre el curso Fundamentos de la preparación física.';
+
+// PALO & PALO MEDIA: enlace del canal. Mientras esté vacío no se muestra el botón.
+const CANAL = '';
 
 // MÓDULOS del curso.
 const MODULOS = [
@@ -290,6 +320,11 @@ $('mods').innerHTML = MODULOS.map(([t, c, a], i) => `<article><div><p class="sem
 for (const k in PERFIL) $(k).innerHTML = PERFIL[k].map(([t, d, a]) => `<li><strong>${t}</strong><time>${a}</time><span>${d}</span></li>`).join('');
 
 $('cbtn').innerHTML = CONTACTO.map(([p, n, v]) => `<a class="btn osc wa" href="https://wa.me/${n}?text=${encodeURIComponent(MENSAJE)}"><span>WhatsApp ${p}</span><small>${v}</small></a>`).join('');
+
+if (CANAL) {
+  $('mbtn').innerHTML = `<a class="btn" href="${CANAL}">Ver las entrevistas</a>`;
+  $('play').setAttribute('visibility', 'visible');
+}
 
 // Ilustración: el arco visto desde el área y la pelota entrando junto al palo.
 const svg = $('arco');
