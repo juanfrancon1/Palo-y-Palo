@@ -92,8 +92,16 @@ blockquote{margin:36px 0 0;font:700 clamp(24px,2.7vw,34px)/1.22 Montserrat,Arial
 .pagos p{display:flex;align-items:center;gap:16px;font:800 clamp(23px,2.2vw,28px)/1.15 Montserrat,Arial,sans-serif}
 .pagos img{flex:none;width:68px;height:68px;padding:12px;border-radius:14px;background:#fff}.pagos img[src*=western]{background:#000}.pagos img[src*=mercado]{padding:6px}
 .media{background:var(--oscuro);color:var(--crema)}
-.media .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
-.media p{font-size:19px;margin-top:18px;color:#D5DCC9;max-width:52ch}.media .btn{margin-top:28px}.media svg{width:100%;height:auto;border-radius:16px}
+.media .cab p{font-size:19px;margin-top:18px;color:#D5DCC9;max-width:52ch}
+.rep{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}
+.rep a{display:block;color:inherit;text-decoration:none;height:100%}
+.rep .tapa{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--medio)}.rep img{width:100%;height:100%;object-fit:cover}
+.rep .tapa svg{position:absolute;left:10px;top:10px;width:40px;height:40px}.rep a:hover circle{fill:#fff}.rep a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.rep .dur{position:absolute;right:10px;bottom:10px;background:var(--oscuro);color:var(--crema);font-size:14px;font-weight:600;line-height:1;padding:6px 8px;border-radius:6px}
+.rep small{display:block;margin-top:14px;font-size:15px;color:#B4C6A9}.rep strong{display:block;font:700 19px/1.25 Montserrat,Arial,sans-serif;margin:2px 0 6px}.rep .txt>span{display:block;font-size:16px;line-height:1.45;color:#D5DCC9}
+dialog{width:min(960px,calc(100vw - 32px));max-width:none;border:0;border-radius:16px;padding:20px;background:var(--oscuro);color:var(--crema)}dialog::backdrop{background:rgb(10 18 12/.8)}
+.vcab{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}.vcab button{flex:none;font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--crema);color:var(--oscuro);cursor:pointer}
+.vid{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}.vid iframe{width:100%;height:100%;border:0;display:block}#vy{display:inline-block;margin-top:14px;color:var(--crema)}
 .faq{background:var(--papel)}
 .faq .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px)}
 details{border-bottom:1px solid #DDD3BF}summary{cursor:pointer;font-weight:600;font-size:18px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:20px}
@@ -111,13 +119,20 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-
 html{scroll-padding-top:128px}
 header .in{flex-wrap:wrap}nav{display:contents}
 .tabs{order:3;flex:0 0 100%;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.rep{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tabs a{flex:none;padding:0 12px}.tabs a:first-child{margin-left:-12px}
 }
 @media(max-width:860px){
 .hero .in{justify-content:flex-start;min-height:0;padding:44px 0 min(88vw,470px)}
 .datos dl{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cab,.doc,.media .in,.pagos,.cv,.nos .in,.faq .in,.fin .in{grid-template-columns:minmax(0,1fr)}.fin .fila{justify-content:flex-start}
+.cab,.doc,.pagos,.cv,.nos .in,.faq .in,.fin .in{grid-template-columns:minmax(0,1fr)}.fin .fila{justify-content:flex-start}
+.rep{grid-template-columns:repeat(2,minmax(0,1fr))}
 .nos .in>div{padding-bottom:0}.nos img{max-height:460px}.foto{max-width:460px}
+}
+@media(max-width:560px){
+.rep{grid-template-columns:minmax(0,1fr);gap:22px}.rep a{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);gap:14px;align-items:start}
+.rep small{margin-top:0}.rep strong{font-size:17px}.rep .txt>span{font-size:15px}.rep .tapa svg{width:32px;height:32px;left:7px;top:7px}.rep .dur{right:7px;bottom:7px;font-size:13px}
+.media .fila .btn{flex:1 1 0;padding:0 14px}dialog{padding:14px}
 }
 @media(max-width:860px){
 .min{grid-template-columns:minmax(0,1fr)}
@@ -224,23 +239,13 @@ header .in{flex-wrap:wrap}nav{display:contents}
 </div></section>
 
 <section class="band media" id="media"><div class="in">
-  <div><h2>Palo&nbsp;&amp;&nbsp;Palo Media</h2>
-  <p>Nuestro canal de entrevistas con profesionales del fútbol. Conversamos sobre su recorrido, su trabajo y lo que aprendieron dentro y fuera de la cancha.</p>
-  <div id="mbtn"></div></div>
-  <svg viewBox="0 0 640 400" role="img" aria-label="Ilustración de una entrevista: dos personas conversan con micrófonos frente a una cancha">
-    <rect width="640" height="400" fill="#809D71"/>
-    <path d="M0 0H250L130 290H0Z" fill="#93AE84"/><path d="M430 0H640V290H540Z" fill="#6F8D61"/>
-    <rect y="270" width="640" height="130" fill="#375B2B"/><path d="M0 270H640" stroke="#F2E9D8" stroke-width="4"/>
-    <path d="M225 270V130H415V270" fill="none" stroke="#FBF7EF" stroke-width="9"/>
-    <path d="M253 130V270M281 130V270M309 130V270M337 130V270M365 130V270M393 130V270M225 158H415M225 186H415M225 214H415M225 242H415" stroke="#FBF7EF" stroke-opacity=".45" stroke-width="1.5"/>
-    <g><path d="M62 400C62 300 88 246 152 246S246 300 246 400Z" fill="#1D3623"/><path d="M130 205H172V252C172 268 130 268 130 252Z" fill="#B9855F"/><ellipse cx="153" cy="176" rx="39" ry="46" fill="#C99670"/><path d="M112 182C104 126 140 112 166 120C190 124 196 142 192 158C172 160 150 152 140 150C136 164 126 170 124 190Z" fill="#16201A"/></g>
-    <g transform="translate(640) scale(-1 1)"><path d="M62 400C62 300 88 246 152 246S246 300 246 400Z" fill="#F2E9D8"/><path d="M130 205H172V252C172 268 130 268 130 252Z" fill="#8A5A3C"/><ellipse cx="153" cy="176" rx="39" ry="46" fill="#9C6A48"/><path d="M114 168C112 122 146 116 166 122C186 126 194 142 192 154C168 150 146 150 134 156C130 166 124 174 122 184Z" fill="#2A1C14"/></g>
-    <path d="M-2 352H642V404H-2Z" fill="#16201A"/>
-    <g fill="#16201A"><path d="M252 352L228 262L236 260L262 352Z"/><path d="M388 352L412 262L404 260L378 352Z"/></g>
-    <g fill="#16201A" stroke="#809D71" stroke-width="3"><rect x="214" y="226" width="26" height="44" rx="13" transform="rotate(-15 227 248)"/><rect x="400" y="226" width="26" height="44" rx="13" transform="rotate(15 413 248)"/></g>
-    <g id="play" visibility="hidden"><circle cx="320" cy="200" r="42" fill="#FBF7EF"/><path d="M307 178L342 200L307 222Z" fill="#1D3623"/></g>
-  </svg>
+  <div class="cab"><div><h2>Palo&nbsp;&amp;&nbsp;Palo Media</h2>
+  <p>Nuestro canal de entrevistas con profesionales del fútbol. Conversamos sobre su recorrido, su trabajo y lo que aprendieron dentro y fuera de la cancha.</p></div>
+  <div class="fila" id="canales"></div></div>
+  <ul class="rep" id="rep"></ul>
 </div></section>
+
+<dialog id="visor" aria-labelledby="vt"><div class="vcab"><h3 id="vt"></h3><button type="button" id="vx">Cerrar</button></div><div class="vid" id="vid"></div><a id="vy" target="_blank" rel="noopener">Abrir en YouTube</a></dialog>
 
 <section class="band" id="pagos"><div class="in">
   <h2>Formas de pago</h2>
@@ -279,8 +284,19 @@ const CONTACTO = [
 ];
 const MENSAJE = 'Hola, quiero información sobre el curso Fundamentos de la preparación física.';
 
-// PALO & PALO MEDIA: enlace del canal. Mientras esté vacío no se muestra el botón.
-const CANAL = '';
+// PALO & PALO MEDIA: canales y entrevistas, de la más nueva a la más antigua.
+const CANALES = [['Instagram', 'https://www.instagram.com/palo.y.palo_media/'], ['YouTube', 'https://www.youtube.com/@palo_y_palo']];
+// Para sumar una entrevista: [número, invitado, tema, duración, código del video de YouTube]
+const ENTREVISTAS = [
+  [8, 'Guillermo Panaro', 'Su historia en el fútbol y el día a día con los chicos de su academia.', '38:06', 'DqfVcv3iDHA'],
+  [7, 'Jorge Alfonso', 'Entrenador argentino con más de dos décadas en el fútbol profesional.', '55:31', 'foHFrrh1cYU'],
+  [6, 'Santiago Ramirez', 'Juega en divisiones formativas en Paraguay, trabaja y empieza a estudiar.', '9:31', 'Adsima7WF_M'],
+  [5, 'Yohani Velasquez', 'Entrenador colombiano: de buscar ser jugador a entrenar arqueros.', '21:49', 'azQXYerJWZI'],
+  [4, 'Rodrigo Caceres', 'Preparador físico con experiencia en el fútbol paraguayo.', '17:08', 'eM6YjyLjJkI'],
+  [3, 'Dairin Gonzalez', 'Del Chocó a Europa, y su nueva etapa como entrenador en República Dominicana.', '56:54', '6CZg0Gle5OA'],
+  [2, 'Lihue Prichoda', 'Exfutbolista profesional que da sus primeros pasos como entrenador.', '19:45', 'iiEXZ3xyjbI'],
+  [1, 'Mauricio Padilla', 'Su crecimiento en Altos Hornos Zapla y el acompañamiento a cada jugador.', '18:04', '4k88BZbN7_k'],
+];
 
 // MÓDULOS del curso.
 const MODULOS = [
@@ -343,10 +359,23 @@ for (const k in PERFIL) $(k).innerHTML = PERFIL[k].map(([t, d, a]) => `<li><stro
 
 $('cbtn').innerHTML = CONTACTO.map(([p, n, v]) => `<a class="btn osc wa" href="https://wa.me/${n}?text=${encodeURIComponent(MENSAJE)}"><span>WhatsApp ${p}</span><small>${v}</small></a>`).join('');
 
-if (CANAL) {
-  $('mbtn').innerHTML = `<a class="btn" href="${CANAL}">Ver las entrevistas</a>`;
-  $('play').setAttribute('visibility', 'visible');
-}
+$('canales').innerHTML = CANALES.map(([n, u], i) => `<a class="btn${i ? ' sec' : ''}" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
+$('rep').innerHTML = ENTREVISTAS.map(([n, q, d, t, v], i) => `<li id="entrevista-${n}"><a href="https://www.youtube.com/watch?v=${v}" data-i="${i}"><span class="tapa"><img src="https://i.ytimg.com/vi/${v}/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#F2E9D8"/><path d="M15.5 12L28 20L15.5 28Z" fill="#1D3623"/></svg><span class="dur">${t}</span></span><span class="txt"><small>Entrevista ${n}</small><strong>${q}</strong><span>${d}</span></span></a></li>`).join('');
+// La entrevista se abre en la misma página; con Ctrl/Cmd o sin <dialog>, va a YouTube.
+const visor = $('visor');
+$('rep').addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (!a || !visor.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const [n, q, , , v] = ENTREVISTAS[a.dataset.i];
+  $('vt').textContent = `Entrevista ${n}: ${q}`;
+  $('vy').href = a.href;
+  $('vid').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&rel=0" title="Entrevista a ${q}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  visor.showModal();
+});
+visor.addEventListener('close', () => { $('vid').innerHTML = ''; });
+visor.addEventListener('click', e => { if (e.target === visor) visor.close(); });
+$('vx').addEventListener('click', () => visor.close());
 
 // Ilustración: el arco visto desde el área y la pelota entrando junto al palo.
 const svg = $('arco');
