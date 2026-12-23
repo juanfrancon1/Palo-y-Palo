@@ -73,7 +73,7 @@ nav .est{border:1px solid var(--salvia);margin-left:8px}
 .rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}.rec p{margin-top:8px;color:#D5DCC9}
 
 .doc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center}
-.foto{background:var(--salvia);border-radius:16px;overflow:hidden;padding:36px 20px 0}.foto img{width:100%;height:auto}
+.foto{background:var(--salvia);border-radius:16px;overflow:hidden;padding:36px 20px 0}.foto img{width:100%;height:auto}.foto.borde{padding:28px 0 0}
 .claro{background:var(--papel)}
 .doc .rol{font-weight:600;color:var(--medio);margin:10px 0 18px}.doc p+p{margin-top:14px}
 .cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,6vw,88px);margin-top:56px}
@@ -193,7 +193,7 @@ header .in{flex-wrap:wrap}nav{display:contents}
   <p>Palo &amp; Palo Academy es un espacio de formación en preparación física y educación deportiva, con foco en el fútbol infanto-juvenil.</p>
   <p>Trabajamos con una idea: desarrollar, reeducar y potenciar. Por eso enseñamos a entender qué necesita cada deportista según su edad y su momento de crecimiento, y a llevarlo a la práctica.</p>
   <blockquote>El conocimiento también se entrena.</blockquote>
-  <div class="equipo"><p><strong>Hernán Ancasi Alaniz</strong>CEO</p><p><strong>Juan Contreras</strong>COO</p><p><strong>Sofia Marisol</strong>CMO</p></div></div>
+  <div class="equipo"><p><strong>Hernán Ancasi Alaniz</strong>CEO</p><p><strong>Juan Contreras</strong>COO</p><p><strong>Sofía Marisol Soruco</strong>CMO</p></div></div>
   <img src="promo/hernan-campo.webp" alt="Hernán Ancasi Alaniz dando indicaciones en un entrenamiento">
 </div></section>
 
@@ -207,6 +207,19 @@ header .in{flex-wrap:wrap}nav{display:contents}
   <div class="cv">
     <div><h3>Experiencia en campo</h3><ul id="jcampo"></ul></div>
     <div><h3>Formación</h3><ul id="jformacion"></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="sofia-soruco"><div class="in">
+  <div class="doc">
+    <div class="foto borde"><img src="promo/sofia-soruco.webp" alt="Retrato de Sofía Marisol Soruco"></div>
+    <div><h2>Sofía Marisol Soruco</h2><p class="rol">CMO de Palo &amp; Palo, diseño y redes sociales</p>
+    <p>Une el conocimiento del mundo deportivo con la creación visual. Hace fotografía y diseña piezas y videos para redes sociales y presentaciones, con Canva, CapCut y Photoshop.</p>
+    <p>Estudia Gestión Deportiva y trabaja en la comunicación de instituciones y profesionales del deporte.</p></div>
+  </div>
+  <div class="cv">
+    <div><h3>Experiencia</h3><ul id="scampo"></ul></div>
+    <div><h3>Formación</h3><ul id="sformacion"></ul></div>
   </div>
 </div></section>
 
@@ -276,7 +289,7 @@ const MODULOS = [
   ['Entrenamiento juvenil', ['Características físicas, psicológicas y pedagógicas de la adolescencia', 'Crecimiento y maduración biológica', 'Planificación y progresión de cargas', 'Diferencias individuales en el desarrollo de capacidades'], 'ejemplos del entrenamiento juvenil en fútbol y otras disciplinas.'],
   ['Introducción a las evaluaciones físicas', ['Qué es evaluar y cuáles son sus objetivos', 'Diferencia entre medición, test y evaluación', 'Pruebas de fuerza, velocidad, resistencia y cambio de dirección', 'Registro e interpretación inicial de resultados'], 'evaluaciones sencillas para deportistas infantiles y juveniles.'],
 ];
-// PERFILES (Hernán: campo, formacion, docencia; Juan: jcampo, jformacion): [título, detalle, años]
+// PERFILES (Hernán: campo, formacion, docencia; Juan: jcampo, jformacion; Sofía: scampo, sformacion): [título, detalle, años]
 const PERFIL = {
   campo: [
     ['Recoleta FC', 'Preparador físico de reserva y coordinador de preparación física', '2026'],
@@ -312,6 +325,15 @@ const PERFIL = {
     ['Ingeniería de la Producción', 'Escuela Politécnica Nacional', 'En curso'],
     ['Análisis de rendimiento, preparación física y calendario congestionado', 'CONMEBOL Evolución', ''],
     ['Video análisis deportivo y entrenamiento de arqueros', 'Escuela de Entrenadores Deportivos', ''],
+  ],
+  scampo: [
+    ['Ciencia y Deporte', 'Manejo de redes sociales y secretaría administrativa, Asunción y Ciudad del Este, Paraguay', 'Actualidad'],
+    ['ATFA, Escuela 206 Chivilcoy', 'Manejo de redes sociales, Argentina', '2025–2026'],
+    ['Club Sportivo Trinidense', 'Área social en divisiones formativas, Asunción, Paraguay', '2024'],
+  ],
+  sformacion: [
+    ['Gestión Deportiva', 'Instituto Internacional de Gestión Deportiva, Asunción, modalidad virtual', 'En curso'],
+    ['Tecnicatura Superior en Trabajo Social', 'IES N.º 7 Populorum Progressio, Jujuy', '2019'],
   ],
 };
 const $ = id => document.getElementById(id);
